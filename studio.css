@@ -217,6 +217,24 @@ html[data-theme] body main #showcase .caption{display:flex;justify-content:space
 #detail #converter .flow button{background:#303440;color:white;font-size:clamp(10px,3.6cqw,14px);min-height:42px;padding:4px;border-radius:20px;box-shadow:2px 4px 6px #101218}
 #detail #converter .flow button[aria-pressed=true]{background:#ff9258;color:#201209;box-shadow:inset 2px 3px 6px #a74c28}
 #detail #converter .readout{margin-top:12px;padding:9px}
-@media(min-width:761px){main:has(#tasks){align-items:center}}
+@media(min-width:761px){
+ main:has(> #tasks){grid-template-columns:minmax(0,1fr) minmax(0,.88fr);row-gap:0;align-items:start}
+ #tasks{display:contents}
+ #tasks>.label,#tasks>h2,#tasks>p{grid-column:1/-1;justify-self:start}
+ #tasks>.label{grid-row:1}
+ #tasks>h2{grid-row:2;margin-bottom:14px}
+ #tasks>p:not(.note){grid-row:3;max-width:64ch;margin:0 0 26px}
+ #tasks>.scenarios,#showcase{grid-row:4;align-self:stretch;min-width:0;margin:0;display:flex;flex-direction:column}
+ #tasks>.scenarios{grid-column:1;max-width:none;justify-content:space-between}
+ #tasks .scenarioBody{display:grid;gap:14px}
+ #tasks .scenarioBody p{margin:0}
+ #tasks #caseLink{align-self:flex-start;text-align:left}
+ #showcase{grid-column:2}
+ #showcase .stage{flex:1;min-width:0}
+ #showcase #preview{width:min(100% - 90px,22vw,264px);flex-shrink:1;min-width:0}
+ #showcase .caption{margin-top:22px}
+ #tasks>#consult{grid-row:5;grid-column:1/-1;justify-self:start;margin:36px 0 0}
+ #tasks>.note{grid-row:6;max-width:62ch}
+}
 
 .guides{display:flex;flex-wrap:wrap;gap:10px 24px;margin:18px 0}.guides a{color:var(--hi);font:bold 15px/1.5 Arial;text-decoration:underline;text-underline-offset:4px}
