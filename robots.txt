@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mizlobit.github.io/demakov-digital/sitemap.xml
